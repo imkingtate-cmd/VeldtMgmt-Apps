@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Veldt — Work With Us</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf6f0;
+  --cream2:#f5ede0;
+  --cream3:#ede0cc;
+  --warm:#e8d5b7;
+  --gold:#c9973a;
+  --gold2:#d4a843;
+  --gold3:#e8c070;
+  --gold4:#f5e4c0;
+  --gold5:#7a5c1e;
+  --rose:#c4856a;
+  --rose2:#d9a090;
+  --blush:#f0e0d8;
+  --brown:#6b4c35;
+  --brown2:#4a3020;
+  --dim:#9a8070;
+  --dim2:#c0a898;
+  --white:#ffffff;
+  --text:#2a1e14;
+  --text2:#5a4030;
+  --border:rgba(201,151,58,0.2);
+  --border2:rgba(201,151,58,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font-family:'Jost',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* ── TEXTURE ── */
+body::before{content:’’;position:fixed;inset:0;pointer-events:none;z-index:0;
+background:
+radial-gradient(ellipse at 20% 0%,rgba(212,168,67,0.06) 0%,transparent 50%),
+radial-gradient(ellipse at 80% 100%,rgba(196,133,106,0.07) 0%,transparent 50%),
+radial-gradient(ellipse at 50% 50%,rgba(250,246,240,0) 0%,transparent 100%);
+}
+
+/* ── GRAIN ── */
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.025;
+background-image:url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘n’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23n)’/%3E%3C/svg%3E”);
+background-size:180px 180px;}
+
+/* ── CONTENT ── */
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 0 60px}
+
+/* ── HERO ── */
+.hero{padding:52px 24px 40px;text-align:center;position:relative}
+.hero::after{content:’’;position:absolute;bottom:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,var(–gold2),transparent)}
+
+.logo-area{margin-bottom:28px}
+.logo-rule{width:120px;height:0.5px;background:linear-gradient(90deg,transparent,var(–gold2),transparent);margin:0 auto 10px}
+.logo-mark{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px}
+.logo-line{flex:1;max-width:40px;height:0.5px;background:var(–gold2);opacity:0.5}
+.logo-diamond{width:7px;height:7px;border:1px solid var(–gold2);transform:rotate(45deg);background:rgba(201,151,58,0.2)}
+.logo-wordmark{font-family:‘Cormorant Garamond’,serif;font-size:42px;font-weight:300;color:var(–text);letter-spacing:14px;text-indent:14px;line-height:1}
+.logo-sub{font-family:‘Jost’,sans-serif;font-size:8px;font-weight:400;letter-spacing:5px;color:var(–dim);text-transform:uppercase;margin-top:5px}
+.logo-rule2{width:120px;height:0.5px;background:linear-gradient(90deg,transparent,var(–gold2),transparent);margin:10px auto 0}
+
+.hero-tag{display:inline-block;padding:5px 16px;border:1px solid var(–border2);border-radius:20px;font-size:9px;font-weight:400;letter-spacing:3px;color:var(–gold5);text-transform:uppercase;background:rgba(201,151,58,0.06);margin-bottom:20px}
+
+.hero-title{font-family:‘Cormorant Garamond’,serif;font-size:36px;font-weight:400;line-height:1.25;color:var(–text);margin-bottom:10px}
+.hero-title em{font-style:italic;color:var(–gold5)}
+.hero-subtitle{font-family:‘Playfair Display’,serif;font-style:italic;font-size:15px;color:var(–rose);line-height:1.7;margin-bottom:20px}
+.hero-desc{font-size:13px;font-weight:300;color:var(–text2);line-height:1.9;max-width:340px;margin:0 auto}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(–warm);margin:32px 0 0}
+.stat{background:var(–cream);padding:18px 8px;text-align:center}
+.stat-v{font-family:‘Cormorant Garamond’,serif;font-size:26px;font-weight:500;color:var(–gold5);line-height:1}
+.stat-l{font-size:9px;font-weight:400;letter-spacing:2px;color:var(–dim);text-transform:uppercase;margin-top:4px}
+
+/* ── SECTION WRAPPER ── */
+.section{padding:40px 24px}
+.section-tag{font-size:8px;font-weight:400;letter-spacing:4px;color:var(–gold2);text-transform:uppercase;text-align:center;margin-bottom:6px}
+.section-title{font-family:‘Cormorant Garamond’,serif;font-size:28px;font-weight:400;color:var(–text);text-align:center;line-height:1.3;margin-bottom:10px}
+.section-title em{font-style:italic;color:var(–gold5)}
+.section-desc{font-size:13px;font-weight:300;color:var(–text2);text-align:center;line-height:1.9;margin-bottom:24px}
+.divider{display:flex;align-items:center;gap:12px;margin:4px 0}
+.divider::before,.divider::after{content:’’;flex:1;height:0.5px;background:linear-gradient(90deg,transparent,var(–border2))}
+.divider::after{background:linear-gradient(90deg,var(–border2),transparent)}
+.div-d{width:5px;height:5px;border:0.5px solid var(–gold2);transform:rotate(45deg);flex-shrink:0;background:rgba(201,151,58,0.15)}
+
+/* ── WHO THIS IS FOR ── */
+.for-grid{display:flex;flex-direction:column;gap:10px}
+.for-item{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;background:var(–white);border:1px solid var(–border);border-radius:2px;position:relative;overflow:hidden}
+.for-item::before{content:’’;position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(–gold3),var(–rose2))}
+.for-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.for-title{font-size:13px;font-weight:500;color:var(–text);margin-bottom:2px}
+.for-desc{font-size:12px;font-weight:300;color:var(–dim);line-height:1.6}
+
+/* ── TIERS ── */
+.tiers{display:flex;flex-direction:column;gap:14px}
+.tier{background:var(–white);border:1px solid var(–border);border-radius:3px;overflow:hidden;position:relative;transition:all 0.2s}
+.tier-top{height:3px}
+.t1 .tier-top{background:linear-gradient(90deg,var(–cream3),var(–gold3))}
+.t2 .tier-top{background:linear-gradient(90deg,var(–gold3),var(–gold2))}
+.t3 .tier-top{background:linear-gradient(90deg,var(–gold2),var(–rose))}
+.tier-hdr{padding:18px 20px 14px;border-bottom:1px solid var(–border)}
+.tier-tag{font-size:8px;font-weight:400;letter-spacing:3px;color:var(–dim);text-transform:uppercase;margin-bottom:4px}
+.tier-name{font-family:‘Cormorant Garamond’,serif;font-size:22px;font-weight:500;color:var(–text);margin-bottom:4px}
+.tier-price{font-family:‘Cormorant Garamond’,serif;font-size:28px;font-weight:300;color:var(–gold5);line-height:1}
+.tier-price-note{font-size:10px;font-weight:300;color:var(–dim);margin-top:2px}
+.tier-body{padding:16px 20px}
+.tier-tagline{font-family:‘Playfair Display’,serif;font-style:italic;font-size:13px;color:var(–rose);margin-bottom:12px;line-height:1.5}
+.tier-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.tier-list li{display:flex;align-items:flex-start;gap:10px;font-size:12px;font-weight:300;color:var(–text2);line-height:1.5}
+.tier-list li::before{content:‘◇’;color:var(–gold2);flex-shrink:0;font-size:8px;margin-top:3px}
+.tier-badge{display:inline-block;padding:3px 10px;background:linear-gradient(135deg,rgba(201,151,58,0.12),rgba(196,133,106,0.08));border:1px solid var(–border2);border-radius:10px;font-size:8px;letter-spacing:2px;color:var(–gold5);text-transform:uppercase;margin-top:10px}
+.tier-apply{display:block;margin:14px 20px;padding:12px;background:transparent;border:1px solid var(–gold2);color:var(–gold5);font-family:‘Jost’,sans-serif;font-size:10px;font-weight:400;letter-spacing:3px;text-transform:uppercase;text-align:center;cursor:pointer;transition:all 0.2s;text-decoration:none}
+.tier-apply:hover,.tier-apply:active{background:rgba(201,151,58,0.08)}
+.t3 .tier-apply{background:rgba(201,151,58,0.06);border-color:var(–gold)}
+
+/* ── WHAT WE DO ── */
+.deliverables{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.del{background:var(–white);border:1px solid var(–border);padding:16px 14px;text-align:center}
+.del-icon{font-size:22px;margin-bottom:7px}
+.del-title{font-size:11px;font-weight:500;color:var(–text);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.del-desc{font-size:11px;font-weight:300;color:var(–dim);line-height:1.6}
+
+/* ── FAQ ── */
+.faq-list{display:flex;flex-direction:column;gap:2px}
+.faq{background:var(–white);border:1px solid var(–border);overflow:hidden}
+.faq-q{padding:14px 18px;font-size:13px;font-weight:400;color:var(–text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-icon{font-size:14px;color:var(–gold2);flex-shrink:0;transition:transform 0.2s}
+.faq.open .faq-icon{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 18px 14px;font-size:12px;font-weight:300;color:var(–text2);line-height:1.8}
+.faq.open .faq-a{display:block}
+
+/* ── APPLICATION FORM ── */
+.form-wrap{background:var(–white);border:1px solid var(–border);margin:0 24px;position:relative;overflow:hidden}
+.form-wrap::before{content:’’;position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(–cream3),var(–gold3),var(–rose2),var(–gold3),var(–cream3))}
+.form-hdr{padding:24px 22px 18px;border-bottom:1px solid var(–border);text-align:center}
+.form-hdr-title{font-family:‘Cormorant Garamond’,serif;font-size:22px;font-weight:400;color:var(–text);margin-bottom:3px}
+.form-hdr-sub{font-size:10px;font-weight:300;letter-spacing:2px;color:var(–dim);text-transform:uppercase;margin-bottom:10px}
+.prog-wrap{height:2px;background:var(–cream2);border-radius:1px;overflow:hidden}
+.prog-fill{height:100%;width:0;background:linear-gradient(90deg,var(–gold3),var(–rose));transition:width 0.4s ease;border-radius:1px}
+.form-body{padding:22px}
+
+.fsec{font-size:8px;font-weight:400;letter-spacing:3px;color:var(–dim);text-transform:uppercase;margin:18px 0 12px;padding-bottom:7px;border-bottom:1px solid var(–border)}
+.fsec:first-child{margin-top:0}
+
+.field{margin-bottom:16px}
+.field-label{font-size:9px;font-weight:400;letter-spacing:2px;color:var(–gold5);text-transform:uppercase;display:block;margin-bottom:6px}
+.req{color:var(–rose)}
+.field-input{width:100%;background:var(–cream);border:0;border-bottom:1px solid var(–warm);color:var(–text);font-family:‘Jost’,sans-serif;font-size:13px;font-weight:300;padding:9px 0;outline:none;transition:border-color 0.2s;-webkit-appearance:none;-webkit-text-fill-color:var(–text)}
+.field-input:focus{border-bottom-color:var(–gold2)}
+.field-input::placeholder{color:var(–dim2);-webkit-text-fill-color:var(–dim2)}
+.field-input:not(:placeholder-shown){-webkit-text-fill-color:var(–text)}
+select.field-input{cursor:pointer;-webkit-text-fill-color:var(–text)}
+select.field-input option{background:var(–cream);color:var(–text)}
+.field-ta{width:100%;background:var(–cream);border:0;border-bottom:1px solid var(–warm);color:var(–text);font-family:‘Jost’,sans-serif;font-size:13px;font-weight:300;padding:9px 0;outline:none;resize:none;min-height:70px;line-height:1.7;-webkit-text-fill-color:var(–text)}
+.field-ta:focus{border-bottom-color:var(–gold2)}
+.field-ta::placeholder{color:var(–dim2);-webkit-text-fill-color:var(–dim2)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* ── PLATFORM SELECTOR ── */
+.plat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.plat{padding:10px 6px;border:1px solid var(–warm);background:var(–cream);text-align:center;cursor:pointer;transition:all 0.2s;border-radius:2px}
+.plat.on{border-color:var(–gold2);background:rgba(201,151,58,0.07)}
+.plat-i{font-size:16px;display:block;margin-bottom:3px}
+.plat-n{font-size:8px;font-weight:400;letter-spacing:1px;color:var(–dim);text-transform:uppercase}
+.plat.on .plat-n{color:var(–gold5)}
+
+/* ── TIER SELECTOR ── */
+.tier-sel{display:flex;flex-direction:column;gap:7px}
+.ts{padding:12px 14px;border:1px solid var(–warm);background:var(–cream);cursor:pointer;transition:all 0.2s;border-radius:2px;display:flex;justify-content:space-between;align-items:center}
+.ts.on{border-color:var(–gold2);background:rgba(201,151,58,0.07)}
+.ts-name{font-size:13px;font-weight:400;color:var(–text)}
+.ts-price{font-family:‘Cormorant Garamond’,serif;font-size:14px;color:var(–gold5)}
+.ts.on .ts-check{background:var(–gold2);border-color:var(–gold2)}
+.ts-check{width:16px;height:16px;border:1px solid var(–warm);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(–white);transition:all 0.2s}
+
+/* ── AGREE ── */
+.agree-terms{font-size:10px;font-weight:300;color:var(–dim);line-height:1.9;padding:12px 14px;border:1px solid var(–border);background:var(–cream);margin-bottom:12px;max-height:130px;overflow-y:auto;font-family:‘Jost’,sans-serif}
+.agree-terms::-webkit-scrollbar{width:2px}
+.agree-terms::-webkit-scrollbar-thumb{background:var(–gold3)}
+.agree-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px;cursor:pointer}
+.agree-box{width:18px;height:18px;border:1px solid var(–warm);border-radius:2px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(–gold5);transition:all 0.2s;margin-top:2px;background:var(–cream)}
+.agree-box.on{background:rgba(201,151,58,0.1);border-color:var(–gold2)}
+.agree-text{font-size:12px;font-weight:300;color:var(–text2);line-height:1.7}
+
+/* ── SUBMIT ── */
+.submit-btn{width:100%;padding:16px;background:linear-gradient(135deg,rgba(201,151,58,0.12),rgba(196,133,106,0.08));border:1px solid var(–gold2);color:var(–gold5);font-family:‘Jost’,sans-serif;font-size:10px;font-weight:400;letter-spacing:4px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;margin-bottom:8px}
+.submit-btn:active{background:rgba(201,151,58,0.15);transform:scale(0.99)}
+.form-note{font-size:10px;font-weight:300;color:var(–dim);text-align:center;line-height:1.7}
+.form-err{font-size:10px;color:var(–rose);text-align:center;padding:6px;display:none;letter-spacing:1px}
+.form-err.show{display:block}
+
+/* ── SUCCESS ── */
+#success{display:none;padding:48px 24px;text-align:center}
+#success.show{display:block}
+.suc-diamond{width:56px;height:56px;border:1px solid var(–gold2);transform:rotate(45deg);margin:0 auto 28px;position:relative;animation:sucPulse 2s ease-in-out infinite}
+@keyframes sucPulse{0%,100%{box-shadow:0 0 8px rgba(201,151,58,0.2)}50%{box-shadow:0 0 24px rgba(201,151,58,0.5)}}
+.suc-diamond::after{content:‘✦’;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-45deg);font-size:20px;color:var(–gold2)}
+.suc-title{font-family:‘Cormorant Garamond’,serif;font-size:30px;font-weight:400;color:var(–text);margin-bottom:5px}
+.suc-sub{font-size:9px;font-weight:400;letter-spacing:4px;color:var(–dim);text-transform:uppercase;margin-bottom:18px}
+.suc-msg{font-size:13px;font-weight:300;color:var(–text2);line-height:2;max-width:300px;margin:0 auto 6px}
+.suc-email{font-size:11px;font-weight:300;color:var(–dim);letter-spacing:1px}
+
+/* ── FOOTER ── */
+.footer{padding:28px 24px;border-top:1px solid var(–border);text-align:center}
+.footer-logo{font-family:‘Cormorant Garamond’,serif;font-size:20px;font-weight:300;letter-spacing:8px;color:var(–dim);margin-bottom:4px}
+.footer-sub{font-size:8px;font-weight:300;letter-spacing:3px;color:var(–dim2);text-transform:uppercase}
+.footer-email{font-size:10px;font-weight:300;color:var(–dim);margin-top:6px;letter-spacing:1px}
+
+/* ── SMOOTH ── */
+*{transition:background 0.2s ease,border-color 0.2s ease,color 0.15s ease,opacity 0.2s ease,transform 0.15s ease}
+.tier-apply,.submit-btn,.ts,.plat,.faq-q,.for-item{transition:all 0.25s ease}
+.tier:hover{box-shadow:0 4px 24px rgba(201,151,58,0.1);transform:translateY(-1px)}
+.tier-apply:hover{background:rgba(201,151,58,0.1)!important;letter-spacing:4px}
+.submit-btn:hover{background:rgba(201,151,58,0.15);letter-spacing:5px}
+.ts:hover{border-color:var(–gold2);background:rgba(201,151,58,0.05)}
+.plat:hover{border-color:var(–gold3)}
+.for-item:hover{box-shadow:0 2px 16px rgba(201,151,58,0.08)}
+.faq-q:hover{color:var(–gold5)}
+html{scroll-behavior:smooth}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(4px);background:var(–text);border-radius:2px;padding:9px 22px;font-size:10px;font-weight:300;letter-spacing:2px;color:var(–cream);z-index:9999;opacity:0;transition:all 0.25s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+
+</head>
+<body>
+<div class="grain"></div>
+<div id="toast"></div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+
+  <div class="hero">
+    <div class="logo-area">
+      <div class="logo-rule"></div>
+      <div class="logo-mark">
+        <div class="logo-line"></div>
+        <div class="logo-diamond"></div>
+        <div class="logo-line"></div>
+      </div>
+      <div class="logo-wordmark">VELDT</div>
+      <div class="logo-sub">Creator Management</div>
+      <div class="logo-rule2"></div>
+    </div>
+    <div class="hero-tag">Applications Open</div>
+    <h1 class="hero-title">Built for women who are<br><em>already doing the work.</em></h1>
+    <p class="hero-subtitle">We handle the system. You own the brand.</p>
+    <p class="hero-desc">Veldt is a boutique creator management agency. We work with a small number of serious creators to grow revenue, build audience, and make direct sales work on autopilot.</p>
+  </div>
+
+  <!-- STATS -->
+
+  <div class="stats reveal">
+    <div class="stat"><div class="stat-v">90%</div><div class="stat-l">Response Rate</div></div>
+    <div class="stat"><div class="stat-v">200</div><div class="stat-l">Daily Outreach</div></div>
+    <div class="stat"><div class="stat-v">35%</div><div class="stat-l">Your Cut to Us</div></div>
+  </div>
+
+  <!-- WHO THIS IS FOR -->
+
+  <div class="section reveal">
+    <div class="section-tag">Who This Is For</div>
+    <h2 class="section-title">We work with <em>a few</em><br>not everyone.</h2>
+    <p class="section-desc">Veldt is selective. We take on creators we can actually move the needle for. Here's who that is.</p>
+    <div class="for-grid">
+      <div class="for-item">
+        <div class="for-icon">✦</div>
+        <div><div class="for-title">You're already creating</div><div class="for-desc">You have content, an audience, and at least some social presence. We build on what you have.</div></div>
+      </div>
+      <div class="for-item">
+        <div class="for-icon">✦</div>
+        <div><div class="for-title">You're not consistent yet</div><div class="for-desc">You know you should be posting more, reaching out more, converting more — you just need the system.</div></div>
+      </div>
+      <div class="for-item">
+        <div class="for-icon">✦</div>
+        <div><div class="for-title">You want real numbers</div><div class="for-desc">Not promises. Not vibes. You want to see your revenue actually grow and know exactly where it comes from.</div></div>
+      </div>
+      <div class="for-item">
+        <div class="for-icon">✦</div>
+        <div><div class="for-title">You're serious about this</div><div class="for-desc">Content creation is not a hobby for you. You treat it like a business — or you're ready to start.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><div class="div-d"></div></div>
+
+  <!-- WHAT WE DO -->
+
+  <div class="section reveal">
+    <div class="section-tag">The Work</div>
+    <h2 class="section-title">What Veldt <em>actually</em> does.</h2>
+    <p class="section-desc">We run the machine so you can focus on creating.</p>
+    <div class="deliverables">
+      <div class="del">
+        <div class="del-icon">📈</div>
+        <div class="del-title">Growth</div>
+        <div class="del-desc">Audience targeting, posting strategy, and platform growth.</div>
+      </div>
+      <div class="del">
+        <div class="del-icon">💬</div>
+        <div class="del-title">Outreach</div>
+        <div class="del-desc">DM sequences, conversion strategy, and direct sales.</div>
+      </div>
+      <div class="del">
+        <div class="del-icon">✍️</div>
+        <div class="del-title">Content</div>
+        <div class="del-desc">Caption writing, hooks, scheduling, and content direction.</div>
+      </div>
+      <div class="del">
+        <div class="del-icon">💰</div>
+        <div class="del-title">Revenue</div>
+        <div class="del-desc">Pricing strategy, PPV campaigns, and income optimization.</div>
+      </div>
+      <div class="del">
+        <div class="del-icon">🤖</div>
+        <div class="del-title">AI Tools</div>
+        <div class="del-desc">AI-enhanced content, image generation, and automated workflows.</div>
+      </div>
+      <div class="del">
+        <div class="del-icon">📊</div>
+        <div class="del-title">Tracking</div>
+        <div class="del-desc">Weekly reporting so you always know what's working.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><div class="div-d"></div></div>
+
+  <!-- TIERS -->
+
+  <div class="section reveal">
+    <div class="section-tag">The Offer</div>
+    <h2 class="section-title">Three ways to<br><em>work with us.</em></h2>
+    <p class="section-desc">Choose the level that fits where you are right now. You can always upgrade.</p>
+    <div class="tiers">
+
+```
+  <div class="tier t1">
+    <div class="tier-top"></div>
+    <div class="tier-hdr">
+      <div class="tier-tag">Tier 1</div>
+      <div class="tier-name">The System</div>
+      <div class="tier-price">$197</div>
+      <div class="tier-price-note">One-time · Yours forever</div>
+    </div>
+    <div class="tier-body">
+      <div class="tier-tagline">Everything you need to run your own machine.</div>
+      <ul class="tier-list">
+        <li>Full playbook — strategy, pricing, content direction</li>
+        <li>Our 4-message DM conversion sequence (90% response rate)</li>
+        <li>Caption bank — 100 captions in your voice</li>
+        <li>Grok AI master prompt for automated DM replies</li>
+        <li>Content calendar + posting strategy</li>
+        <li>You run it yourself. We built the blueprint.</li>
+      </ul>
+      <div class="tier-badge">Self-Managed · Instant Access</div>
+    </div>
+    <a href="https://cash.app/$Veldtmgmt/197" target="_blank" class="tier-apply" style="display:block;margin:14px 20px;padding:12px;background:rgba(201,151,58,0.06);border:1px solid var(--gold2);color:var(--gold5);font-family:'Jost',sans-serif;font-size:10px;font-weight:400;letter-spacing:3px;text-transform:uppercase;text-align:center;cursor:pointer;text-decoration:none">Get Instant Access — $197 →</a>
+```
+
+<div style="text-align:center;font-size:10px;font-weight:300;color:var(--dim);padding:0 20px 14px">Pay via Cash App · Access delivered within 24 hours</div>
+      </div>
+
+```
+  <div class="tier t2">
+    <div class="tier-top"></div>
+    <div class="tier-hdr">
+      <div class="tier-tag">Tier 2</div>
+      <div class="tier-name">The Blueprint</div>
+      <div class="tier-price">$97<span style="font-size:14px">/month</span></div>
+      <div class="tier-price-note">Monthly · Cancel anytime</div>
+    </div>
+    <div class="tier-body">
+      <div class="tier-tagline">The system plus a weekly review so you never get stuck.</div>
+      <ul class="tier-list">
+        <li>Everything in The System</li>
+        <li>Weekly 1-on-1 strategy review — we look at your numbers and tell you exactly what to fix</li>
+        <li>Direct access to the Veldt team for questions</li>
+        <li>Monthly content audit and caption refresh</li>
+        <li>You still execute. We optimize.</li>
+      </ul>
+      <div class="tier-badge">Guided · Limited Spots</div>
+    </div>
+    <a href="https://cash.app/$Veldtmgmt/97" target="_blank" class="tier-apply" style="display:block;margin:14px 20px 5px;padding:12px;background:rgba(201,151,58,0.06);border:1px solid var(--gold2);color:var(--gold5);font-family:'Jost',sans-serif;font-size:10px;font-weight:400;letter-spacing:3px;text-transform:uppercase;text-align:center;cursor:pointer;text-decoration:none">Start The Blueprint — $97 →</a>
+```
+
+<div style="text-align:center;font-size:10px;font-weight:300;color:var(--dim);padding:0 20px 6px">Pay via Cash App · then <a href="javascript:void(0)" onclick="setTier('The Blueprint — $97/month');scrollToForm();" style="color:var(--gold5);text-decoration:underline">complete the short form below</a></div>
+<div style="height:8px"></div>
+      </div>
+
+```
+  <div class="tier t3">
+    <div class="tier-top"></div>
+    <div class="tier-hdr">
+      <div class="tier-tag">Tier 3 · Most Exclusive</div>
+      <div class="tier-name">Full Management</div>
+      <div class="tier-price">35% <span style="font-size:14px">revenue share</span></div>
+      <div class="tier-price-note">Application required · We choose who we take on</div>
+    </div>
+    <div class="tier-body">
+      <div class="tier-tagline">We run your entire operation. You show up and create.</div>
+      <ul class="tier-list">
+        <li>We handle all DM outreach and conversion (200+ per day)</li>
+        <li>Full content strategy, posting, and scheduling</li>
+        <li>AI image generation and content production</li>
+        <li>Revenue tracking and weekly reporting</li>
+        <li>Direct sales via CashApp and Apple Pay — no platform cuts</li>
+        <li>35% of gross revenue. You keep 65%.</li>
+        <li>Minimum 30-day commitment · 3 spots maximum</li>
+      </ul>
+      <div class="tier-badge">White Glove · 3 Spots Only</div>
+    </div>
+    <a href="#apply" class="tier-apply" onclick="setTier('Full Management — 35% revenue share');scrollToForm();" style="display:block;margin:14px 20px;padding:12px;background:linear-gradient(135deg,rgba(201,151,58,0.12),rgba(196,133,106,0.08));border:1px solid var(--gold);color:var(--gold5);font-family:'Jost',sans-serif;font-size:10px;font-weight:400;letter-spacing:3px;text-transform:uppercase;text-align:center;cursor:pointer;text-decoration:none">Apply for Full Management →</a>
+  </div>
+
+</div>
+```
+
+  </div>
+
+  <div class="divider"><div class="div-d"></div></div>
+
+  <!-- FAQ -->
+
+  <div class="section reveal">
+    <div class="section-tag">Questions</div>
+    <h2 class="section-title">What you're <em>probably wondering.</em></h2>
+    <div class="faq-list">
+      <div class="faq">
+        <div class="faq-q" onclick="togFaq(this)"><span>What if I don't make money?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a">The System and Blueprint tiers give you the tools — results depend on your execution. For Full Management, we only take on creators we genuinely believe we can move the needle for. If we accept you, we're invested in your results.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q" onclick="togFaq(this)"><span>How much time do I need to put in?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a">For The System — as much as you want to put in. It works when you work it. For Full Management — your main job is creating content. We handle everything else. Plan for 1-2 hours of content creation per day.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q" onclick="togFaq(this)"><span>What platforms do you work with?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a">We specialize in X (Twitter) and Instagram. We also work with OnlyFans, Fansly, and direct sales via CashApp and Apple Pay. We do not take platform cuts — all revenue is direct.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q" onclick="togFaq(this)"><span>Can I cancel?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a">The System is a one-time purchase — no subscription. The Blueprint is month-to-month with no contract. Full Management requires 30 days written notice to exit. We believe in people who want to be here.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q" onclick="togFaq(this)"><span>How do I know this is real?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a">The system we sell is the same system we run. Our DM opener has a 90% response rate confirmed across thousands of messages. Our direct sales model bypasses platform cuts entirely. We can show receipts on results — just ask in your application.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q" onclick="togFaq(this)"><span>Do I need a large following?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a">No. We've seen better results from engaged smaller accounts than from large passive ones. What matters is that you're active, you're creating, and you're willing to execute the system.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><div class="div-d"></div></div>
+
+  <!-- APPLICATION FORM -->
+
+  <div class="section reveal" id="applySection" style="padding-bottom:12px">
+    <div class="section-tag">Apply Now</div>
+    <h2 class="section-title">Ready to <em>build something?</em></h2>
+    <p class="section-desc" style="margin-bottom:20px">For The Blueprint and Full Management. We review every application personally and respond within 48 hours. The System is available for instant purchase above.</p>
+  </div>
+
+  <div class="form-wrap reveal" id="formWrap">
+    <div class="form-hdr">
+      <div class="form-hdr-title">Apply to Work With Us</div>
+      <div class="form-hdr-sub">Blueprint &amp; Full Management applicants</div>
+      <div class="prog-wrap"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+    <form class="form-body" id="appForm" onsubmit="submitApp(event)">
+      <!-- Formspree endpoint — replace REPLACE_WITH_FORMSPREE_ID with your actual ID -->
+      <input type="hidden" name="_subject" value="New Veldt Creator Application">
+      <input type="hidden" name="_replyto" id="replyToField">
+      <input type="hidden" name="tier_interest" id="tierField" value="">
+
+```
+  <div class="fsec">Personal</div>
+
+  <div class="field">
+    <label class="field-label">Full Name <span class="req">*</span></label>
+    <input class="field-input" id="fName" name="name" placeholder="Your name" required oninput="updateProg()">
+  </div>
+  <div class="field-row">
+    <div class="field">
+      <label class="field-label">Age <span class="req">*</span></label>
+      <input class="field-input" id="fAge" name="age" type="number" placeholder="Age" min="18" required oninput="updateProg()">
+    </div>
+    <div class="field">
+      <label class="field-label">Location <span class="req">*</span></label>
+      <input class="field-input" id="fLoc" name="location" placeholder="City, State" required oninput="updateProg()">
+    </div>
+  </div>
+  <div class="field">
+    <label class="field-label">Email <span class="req">*</span></label>
+    <input class="field-input" id="fEmail" name="email" type="email" placeholder="your@email.com" required oninput="updateProg();document.getElementById('replyToField').value=this.value">
+  </div>
+  <div class="field">
+    <label class="field-label">Phone</label>
+    <input class="field-input" name="phone" placeholder="Phone number">
+  </div>
+
+  <div class="fsec">Platforms</div>
+
+  <div class="field">
+    <label class="field-label" style="margin-bottom:9px">Active Platforms <span class="req">*</span></label>
+    <div class="plat-grid" id="platGrid">
+      <div class="plat on" onclick="togPlat(this,'X')"><span class="plat-i">𝕏</span><span class="plat-n">X</span></div>
+      <div class="plat on" onclick="togPlat(this,'Instagram')"><span class="plat-i">📸</span><span class="plat-n">Instagram</span></div>
+      <div class="plat" onclick="togPlat(this,'OnlyFans')"><span class="plat-i">💙</span><span class="plat-n">OnlyFans</span></div>
+      <div class="plat" onclick="togPlat(this,'TikTok')"><span class="plat-i">🎵</span><span class="plat-n">TikTok</span></div>
+      <div class="plat" onclick="togPlat(this,'Fansly')"><span class="plat-i">⭐</span><span class="plat-n">Fansly</span></div>
+      <div class="plat" onclick="togPlat(this,'Other')"><span class="plat-i">➕</span><span class="plat-n">Other</span></div>
+    </div>
+    <input type="hidden" id="platField" name="platforms" value="X, Instagram">
+  </div>
+  <div class="field">
+    <label class="field-label">X Handle</label>
+    <input class="field-input" name="x_handle" placeholder="@yourhandle">
+  </div>
+  <div class="field">
+    <label class="field-label">Instagram Handle</label>
+    <input class="field-input" name="ig_handle" placeholder="@yourhandle">
+  </div>
+  <div class="field">
+    <label class="field-label">OnlyFans / Fansly Handle</label>
+    <input class="field-input" name="of_handle" placeholder="Handle or URL">
+  </div>
+
+  <div class="fsec">About Your Business</div>
+
+  <div class="field">
+    <label class="field-label">Content Type <span class="req">*</span></label>
+    <select class="field-input" name="content_type" required oninput="updateProg()">
+      <option value="" disabled selected>Select</option>
+      <option>Adult Lifestyle</option>
+      <option>Adult Content (Explicit)</option>
+      <option>Fitness and Body</option>
+      <option>Fashion and Beauty</option>
+      <option>Entertainment</option>
+      <option>Mixed / Multiple</option>
+    </select>
+  </div>
+  <div class="field">
+    <label class="field-label">Current Monthly Revenue <span class="req">*</span></label>
+    <select class="field-input" name="current_revenue" required oninput="updateProg()">
+      <option value="" disabled selected>Select range</option>
+      <option>$0 — Just starting</option>
+      <option>$1 — $500/month</option>
+      <option>$500 — $1,500/month</option>
+      <option>$1,500 — $3,000/month</option>
+      <option>$3,000 — $5,000/month</option>
+      <option>$5,000+/month</option>
+    </select>
+  </div>
+  <div class="field">
+    <label class="field-label">Combined Following</label>
+    <select class="field-input" name="following">
+      <option value="" disabled selected>Select range</option>
+      <option>Under 1,000</option>
+      <option>1,000 — 5,000</option>
+      <option>5,000 — 10,000</option>
+      <option>10,000 — 50,000</option>
+      <option>50,000 — 100,000</option>
+      <option>100,000+</option>
+    </select>
+  </div>
+  <div class="field">
+    <label class="field-label">Revenue Goal with Veldt <span class="req">*</span></label>
+    <select class="field-input" name="revenue_goal" required oninput="updateProg()">
+      <option value="" disabled selected>Select target</option>
+      <option>$1,000 — $3,000/month</option>
+      <option>$3,000 — $5,000/month</option>
+      <option>$5,000 — $10,000/month</option>
+      <option>$10,000 — $15,000/month</option>
+      <option>$15,000+/month</option>
+    </select>
+  </div>
+
+  <div class="fsec">Tier Interest</div>
+
+  <div class="field">
+    <label class="field-label" style="margin-bottom:9px">Which tier interests you? <span class="req">*</span></label>
+    <div class="tier-sel" id="tierSel">
+      <a href="https://cash.app/$Veldtmgmt/197" target="_blank" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid var(--warm);background:var(--cream2);border-radius:2px;text-decoration:none">
+        <div><div style="font-size:13px;font-weight:400;color:var(--text)">The System</div><div style="font-size:11px;font-weight:300;color:var(--dim)">Instant access via Cash App</div></div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--gold5)">Pay $197 →</div>
+      </a>
+      <div class="ts" data-tier="The Blueprint — $97/month" onclick="selTier(this,'The Blueprint — $97/month')">
+        <div><div class="ts-name">The Blueprint</div><div style="font-size:11px;font-weight:300;color:var(--dim)">System + weekly guidance</div></div>
+        <div style="display:flex;align-items:center;gap:8px"><div class="ts-price">$97/mo</div><div class="ts-check">✓</div></div>
+      </div>
+      <div class="ts" data-tier="Full Management — 35% revenue share" onclick="selTier(this,'Full Management — 35% revenue share')">
+        <div><div class="ts-name">Full Management</div><div style="font-size:11px;font-weight:300;color:var(--dim)">We run everything</div></div>
+        <div style="display:flex;align-items:center;gap:8px"><div class="ts-price">35%</div><div class="ts-check">✓</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fsec">Your Story</div>
+
+  <div class="field">
+    <label class="field-label">Why do you want to work with Veldt? <span class="req">*</span></label>
+    <textarea class="field-ta" name="why_veldt" placeholder="Tell us what you're looking for and why now..." required oninput="updateProg()"></textarea>
+  </div>
+  <div class="field">
+    <label class="field-label">Biggest challenge right now?</label>
+    <textarea class="field-ta" name="challenge" placeholder="Growth, consistency, revenue — be honest..."></textarea>
+  </div>
+  <div class="field">
+    <label class="field-label">Payment Method <span class="req">*</span></label>
+    <select class="field-input" name="payment_method" required oninput="updateProg()">
+      <option value="" disabled selected>Select</option>
+      <option>CashApp</option>
+      <option>Zelle</option>
+      <option>Venmo</option>
+      <option>PayPal</option>
+      <option>Direct Bank Transfer</option>
+    </select>
+  </div>
+  <div class="field">
+    <label class="field-label">How did you hear about Veldt?</label>
+    <input class="field-input" name="referral" placeholder="Who referred you?">
+  </div>
+
+  <div class="fsec">Agreement</div>
+
+  <div class="agree-terms">
+```
+
+1. MANAGEMENT FEE — Veldt Management receives the agreed percentage (35% for Full Management) of all gross revenue from covered platforms.
+1. EXCLUSIVITY — You agree not to engage any other management for the same platforms during the partnership without written consent.
+1. TERM — Initial partnership is 30 days minimum. Either party may exit with 30 days written notice.
+1. TRANSPARENCY — You agree to provide accurate revenue information as required.
+1. PAYMENT — You agree to remit Veldt’s share within five (5) business days of receiving any payout.
+1. CONTENT — All content will comply with applicable platform terms and law.
+1. AGE — I confirm I am 18 years of age or older.
+
+This application is not a binding contract. A formal agreement will be issued upon acceptance.
+</div>
+<div class="agree-row" onclick="togAgree()">
+<div class="agree-box" id="agreeBox"></div>
+<div class="agree-text">I have read and understand the terms above. All information is accurate. I confirm I am 18 years of age or older.</div>
+</div>
+
+```
+  <button type="submit" class="submit-btn">Submit Application</button>
+  <p class="form-note">We review every application personally and respond within 48 hours at veldtmgmt@gmail.com</p>
+  <div class="form-err" id="formErr"></div>
+</form>
+```
+
+  </div>
+
+  <!-- SUCCESS -->
+
+  <div id="success">
+    <div class="suc-diamond"></div>
+    <div class="suc-title">Application Received</div>
+    <div class="suc-sub">Veldt Management</div>
+    <div class="suc-msg">Thank you for applying. We review every application personally and will be in touch within 48 hours.</div>
+    <div class="suc-email">veldtmgmt@gmail.com</div>
+  </div>
+
+  <!-- FOOTER -->
+
+  <div class="footer">
+    <div class="logo-rule" style="margin-bottom:14px"></div>
+    <div class="footer-logo">VELDT</div>
+    <div class="footer-sub">Creator Management · Boutique · By Application Only</div>
+    <div class="footer-email">veldtmgmt@gmail.com</div>
+  </div>
+
+</div><!-- end wrap -->
+
+<script>
+var _agreed=false;
+var _platforms=['X','Instagram'];
+var _tier='';
+
+// SMOOTH SCROLL TO FORM
+function scrollToForm(){
+  setTimeout(function(){
+    var el=document.getElementById('applySection');
+    if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}
+  },50);
+}
+
+// TOAST
+var _tt;
+function showToast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(function(){t.classList.remove('show');},2000);}
+
+// SCROLL REVEAL
+function initReveal(){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});
+  },{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+}
+
+// FAQ
+function togFaq(btn){
+  var faq=btn.parentElement;
+  var wasOpen=faq.classList.contains('open');
+  document.querySelectorAll('.faq').forEach(function(f){f.classList.remove('open');});
+  if(!wasOpen)faq.classList.add('open');
+}
+
+// PLATFORMS
+function togPlat(el,name){
+  el.classList.toggle('on');
+  if(el.classList.contains('on')){if(_platforms.indexOf(name)<0)_platforms.push(name);}
+  else _platforms=_platforms.filter(function(p){return p!==name;});
+  document.getElementById('platField').value=_platforms.join(', ');
+}
+
+// TIER SELECTION
+function selTier(el,name){
+  _tier=name;
+  document.getElementById('tierField').value=name;
+  document.querySelectorAll('.ts').forEach(function(t){t.classList.remove('on');});
+  el.classList.add('on');
+  updateProg();
+}
+
+// Pre-select tier if clicked from tier card
+function setTier(name){
+  _tier=name;
+  document.getElementById('tierField').value=name;
+  document.querySelectorAll('.ts').forEach(function(t){
+    if(t.getAttribute('data-tier')===name)t.classList.add('on');
+    else t.classList.remove('on');
+  });
+  updateProg();
+}
+
+// AGREE
+function togAgree(){
+  _agreed=!_agreed;
+  var b=document.getElementById('agreeBox');
+  b.textContent=_agreed?'✓':'';
+  b.className='agree-box'+(_agreed?' on':'');
+}
+
+// PROGRESS
+function updateProg(){
+  var req=['fName','fAge','fLoc','fEmail'];
+  var selReq=['content_type','current_revenue','revenue_goal','payment_method','why_veldt'];
+  var filled=0;var total=req.length+selReq.length+1;
+  req.forEach(function(id){var e=document.getElementById(id);if(e&&e.value.trim())filled++;});
+  selReq.forEach(function(n){var e=document.querySelector('[name="'+n+'"]');if(e&&e.value)filled++;});
+  if(_tier)filled++;
+  var pct=Math.round(filled/total*100);
+  var bar=document.getElementById('progFill');if(bar)bar.style.width=pct+'%';
+}
+
+// SUBMIT
+function submitApp(e){
+  e.preventDefault();
+  var err=document.getElementById('formErr');
+
+  // Validate
+  var name=document.getElementById('fName').value.trim();
+  var age=document.getElementById('fAge').value;
+  var loc=document.getElementById('fLoc').value.trim();
+  var email=document.getElementById('fEmail').value.trim();
+
+  if(!name||!age||!loc||!email){
+    err.textContent='Please fill in all required fields.';
+    err.className='form-err show';
+    setTimeout(function(){err.className='form-err';},3000);
+    return;
+  }
+  if(parseInt(age)<18){
+    err.textContent='You must be 18 or older to apply.';
+    err.className='form-err show';
+    setTimeout(function(){err.className='form-err';},3000);
+    return;
+  }
+  if(!_platforms.length){
+    err.textContent='Please select at least one platform.';
+    err.className='form-err show';
+    setTimeout(function(){err.className='form-err';},3000);
+    return;
+  }
+  if(!_tier){
+    err.textContent='Please select your tier of interest.';
+    err.className='form-err show';
+    setTimeout(function(){err.className='form-err';},3000);
+    return;
+  }
+  if(!_agreed){
+    err.textContent='Please agree to the terms to continue.';
+    err.className='form-err show';
+    setTimeout(function(){err.className='form-err';},3000);
+    return;
+  }
+
+  // Submit to Formspree
+  var form=document.getElementById('appForm');
+  var data=new FormData(form);
+
+  // Add platforms manually since it comes from JS state
+  data.set('platforms',_platforms.join(', '));
+  data.set('tier_interest',_tier);
+
+  var btn=form.querySelector('button[type="submit"]');
+  if(btn){btn.textContent='Sending...';btn.disabled=true;}
+
+  fetch('https://formspree.io/f/mlgazzby',{
+    method:'POST',
+    body:data,
+    headers:{Accept:'application/json'}
+  }).then(function(res){
+    return res.json().then(function(json){return{ok:res.ok,json:json};});
+  }).then(function(result){
+    if(result.ok){
+      document.getElementById('formWrap').style.display='none';
+      var applySection=document.getElementById('applySection');
+      if(applySection)applySection.style.display='none';
+      document.getElementById('success').classList.add('show');
+      window.scrollTo({top:0,behavior:'smooth'});
+    } else {
+      if(btn){btn.textContent='Submit Application';btn.disabled=false;}
+      var msg=(result.json&&result.json.errors&&result.json.errors[0]&&result.json.errors[0].message)||'Something went wrong.';
+      err.textContent=msg+' Email veldtmgmt@gmail.com directly.';
+      err.className='form-err show';
+      setTimeout(function(){err.className='form-err';},4000);
+    }
+  }).catch(function(e){
+    if(btn){btn.textContent='Submit Application';btn.disabled=false;}
+    err.textContent='Connection error. Please email veldtmgmt@gmail.com directly.';
+    err.className='form-err show';
+    setTimeout(function(){err.className='form-err';},4000);
+  });
+}
+
+// INIT
+document.addEventListener('DOMContentLoaded',function(){
+  initReveal();
+  updateProg();
+});
+</script>
+
+</body>
+</html>
